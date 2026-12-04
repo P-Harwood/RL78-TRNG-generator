@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<QE>
+    <Segment id="Project">
+        <Setting id="SrcGeneratedPath" value="src/smc_gen"/>
+    </Segment>
+    <Segment id="Pin">
+        <Setting id="P12" value="TxD0"/>
+        <Setting id="P11" value="RxD0"/>
+        <Setting id="P124" value="XT2"/>
+        <Setting id="P123" value="XT1"/>
+        <Setting id="P40" value="TOOL0"/>
+    </Segment>
+    <Segment id="Device">
+        <Setting id="Series" value="RL78G2x"/>
+        <Setting id="Group" value="RL78G22"/>
+        <Setting id="Board" value="Custom User Board"/>
+        <Setting id="PartNo" value="R7F102GGExFB"/>
+        <Setting id="PinCount" value="48"/>
+    </Segment>
+    <Segment id="Clock">
+        <Setting id="FSXL" value="32.768"/>
+        <Setting id="FMAIN" value="32000.0"/>
+        <Setting id="FSXP" value="32.768"/>
+        <Setting id="FSXR" value="32.768"/>
+        <Setting id="VDD" value="4.0"/>
+        <Setting id="FIL" value="32.768"/>
+        <Setting id="FIHP" value="32000.0"/>
+        <Setting id="FCLK" value="32000.0"/>
+    </Segment>
+    <Segment id="Component">
+        <Setting id="Config_DTC" value="CG"/>
+        <Setting id="r_bsp" value=""/>
+        <Setting id="Config_UART0" value="CG"/>
+        <Segment component="com.renesas.smc.tools.swcomponent.codegenerator.rl78.dtc" id="Config_DTC" source="com.renesas.smc.tools.swcomponent.codegenerator.source">
+            <Setting id="actsrc22" value="tau05_itm28"/>
+            <Setting id="actsrc23" value="tau06_itm29"/>
+            <Setting id="actsrc20" value="tau03_itm26"/>
+            <Setting id="actsrc21" value="tau04_itm27"/>
+            <Setting id="actsrc0" value="uart0tr_itm12"/>
+            <Setting id="actsrc1" value="intp1_itmx2"/>
+            <Setting id="actsrc6" value="intp6_itmx7"/>
+            <Setting id="chain19" value="Disable"/>
+            <Setting id="actsrc7" value="key_itmx9"/>
+            <Setting id="chain18" value="Disable"/>
+            <Setting id="actsrc8" value="ad_itm10"/>
+            <Setting id="actsrc9" value="uart0re_itm11"/>
+            <Setting id="actsrc2" value="intp2_itmx3"/>
+            <Setting id="actsrc3" value="intp3_itmx4"/>
+            <Setting id="BaseValue" value="0xFFD00"/>
+            <Setting id="actsrc4" value="intp4_itmx5"/>
+            <Setting id="actsrc5" value="intp5_itmx6"/>
+            <Setting id="chain11" value="Disable"/>
+            <Setting id="chain10" value="Disable"/>
+            <Setting id="chain13" value="Disable"/>
+            <Setting id="chain12" value="Disable"/>
+            <Setting id="chain15" value="Disable"/>
+            <Setting id="chain14" value="Disable"/>
+            <Setting id="chain17" value="Disable"/>
+            <Setting id="chain16" value="Disable"/>
+            <Setting id="slavechannel22" value="Disable"/>
+            <Setting id="slavechannel23" value="Disable"/>
+            <Setting id="slavechannel20" value="Disable"/>
+            <Setting id="chain20" value="Disable"/>
+            <Setting id="slavechannel21" value="Disable"/>
+            <Setting id="chain8" value="Disable"/>
+            <Setting id="chain7" value="Disable"/>
+            <Setting id="chain6" value="Disable"/>
+            <Setting id="chain5" value="Disable"/>
+            <Setting id="chain4" value="Disable"/>
+            <Setting id="chain3" value="Disable"/>
+            <Setting id="chain2" value="Disable"/>
+            <Setting id="chain1" value="Disable"/>
+            <Setting id="slavechannel19" value="Disable"/>
+            <Setting id="chain22" value="Disable"/>
+            <Setting id="chain21" value="Disable"/>
+            <Setting id="slavechannel15" value="Disable"/>
+            <Setting id="slavechannel16" value="Disable"/>
+            <Setting id="slavechannel17" value="Disable"/>
+            <Setting id="chain9" value="Disable"/>
+            <Setting id="slavechannel18" value="Disable"/>
+            <Setting id="slavechannel11" value="Disable"/>
+            <Setting id="slavechannel12" value="Disable"/>
+            <Setting id="slavechannel13" value="Disable"/>
+            <Setting id="slavechannel14" value="Disable"/>
+            <Setting id="slavechannel3" value="Disable"/>
+            <Setting id="slavechannel2" value="Disable"/>
+            <Setting id="slavechannel1" value="Disable"/>
+            <Setting id="slavechannel0" value="Enable"/>
+            <Setting id="slavechannel10" value="Disable"/>
+            <Setting id="chain0" value="Disable"/>
+            <Setting id="slavechannel7" value="Disable"/>
+            <Setting id="slavechannel6" value="Disable"/>
+            <Setting id="slavechannel5" value="Disable"/>
+            <Setting id="slavechannel4" value="Disable"/>
+            <Setting id="slavechannel9" value="Disable"/>
+            <Setting id="slavechannel8" value="Disable"/>
+            <Setting id="actsrc15" value="uarta0re_itm19"/>
+            <Setting id="actsrc16" value="uarta0tr_itm20"/>
+            <Setting id="actsrc13" value="uart2re_itm15"/>
+            <Setting id="actsrc14" value="uart2tr_itm16"/>
+            <Setting id="actsrc11" value="uart1re_itm13"/>
+            <Setting id="actsrc12" value="uart1tr_itm14"/>
+            <Setting id="actsrc10" value="uart0tr_itm12"/>
+            <Setting id="actsrc19" value="tau02_itm25"/>
+            <Setting id="actsrc17" value="tau00_itm23"/>
+            <Setting id="actsrc18" value="tau01_itm24"/>
+            <Segment id="DTCD6">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD5">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD8">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD7">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD2">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD1">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD4">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD3">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD20">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD9">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD18">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD19">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD10">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD21">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD11">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD22">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD0">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0300"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressIncremented"/>
+                <Setting id="transferCount" value="3"/>
+            </Segment>
+            <Segment id="DTCD12">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD23">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD13">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD14">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD15">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD16">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+            <Segment id="DTCD17">
+                <Setting id="transferBlockSize" value="1"/>
+                <Setting id="transferDataSizeSetting" value="8bits"/>
+                <Setting id="sourceAddress" value="0x0000"/>
+                <Setting id="destinationAddress" value="0x0000"/>
+                <Setting id="areaSetting" value="areaSettingDestinationSide"/>
+                <Setting id="destinationAddressSel" value="destinationAddressFixed"/>
+                <Setting id="transMd" value="normal"/>
+                <Setting id="interruptSetting" value="Disable"/>
+                <Setting id="sourceAddressSel" value="sourceAddressFixed"/>
+                <Setting id="transferCount" value="1"/>
+            </Segment>
+        </Segment>
+        <Segment component="r_bsp2.01" id="r_bsp" source="com.renesas.smc.tools.swcomponent.rl78.sis.source">
+            <Setting id="BSP_CFG_PARAM_CHECKING_ENABLE" value="1"/>
+            <Setting id="BSP_CFG_USER_WARM_START_PRE_C_FUNCTION" value="my_sw_warmstart_prec_function"/>
+            <Setting id="BSP_CFG_CLOCK_OPERATION_API_FUNCTIONS_DISABLE" value="1"/>
+            <Setting id="BSP_CFG_SET_CLOCK_SOURCE_API_FUNCTIONS_DISABLE" value="1"/>
+            <Setting id="BSP_CFG_WDT_REFRESH_ENABLE" value="0"/>
+            <Setting id="BSP_CFG_GET_FREQ_API_FUNCTIONS_DISABLE" value="0"/>
+            <Setting id="BSP_CFG_USER_WDT_REFRESH_INIT_FUNCTION" value="my_sw_wdt_refresh_init_function"/>
+            <Setting id="BSP_CFG_INVALID_MEMORY_ACCESS_DETECTION_ENABLE" value="0"/>
+            <Setting id="BSP_CFG_USER_WARM_START_CALLBACK_PRE_INITC_ENABLED" value="0"/>
+            <Setting id="BSP_CFG_SOFTWARE_DELAY_API_FUNCTIONS_DISABLE" value="1"/>
+            <Setting id="BSP_CFG_USER_WDT_REFRESH_SETTING_FUNCTION" value="my_sw_wdt_refresh_setting_function"/>
+            <Setting id="BSP_CFG_CHIP_STATE_CTRL_GUARD" value="0"/>
+            <Setting id="BSP_CFG_CHANGE_CLOCK_SETTING_API_FUNCTIONS_DISABLE" value="1"/>
+            <Setting id="BSP_CFG_DATA_FLASH_ACCESS_ENABLE" value="0"/>
+            <Setting id="BSP_CFG_STARTUP_DISABLE" value="0"/>
+            <Setting id="BSP_CFG_PORT_FUNCTION_GUARD" value="0"/>
+            <Setting id="BSP_CFG_USER_WARM_START_POST_C_FUNCTION" value="my_sw_warmstart_postc_function"/>
+            <Setting id="BSP_CFG_CONFIGURATOR_SELECT" value="1"/>
+            <Setting id="BSP_CFG_USER_WARM_START_CALLBACK_POST_INITC_ENABLED" value="0"/>
+            <Setting id="BSP_CFG_RAM_GUARD_FUNC" value="0"/>
+            <Setting id="BSP_CFG_INT_FUNCTION_GUARD" value="0"/>
+        </Segment>
+        <Segment component="com.renesas.smc.tools.swcomponent.codegenerator.rl78.uart" id="Config_UART0" source="com.renesas.smc.tools.swcomponent.codegenerator.source">
+            <Setting id="Mode" value="transmit"/>
+            <Segment id="transmit">
+                <Setting id="transferSetting" value="singleMode"/>
+                <Setting id="paritySetting" value="none"/>
+                <Setting id="stopBitSetting" value="1bit"/>
+                <Setting id="dataLength" value="8bits"/>
+                <Setting id="directionSetting" value="lsb"/>
+                <Setting id="txPriority" value="Level3"/>
+                <Setting id="Prescaler" value="FCLK0"/>
+                <Setting id="baudrateSetting" value="312500"/>
+                <Setting id="txCallback" value="enable"/>
+                <Setting id="Operation" value="CK0"/>
+                <Setting id="dataLevelSetting" value="normal"/>
+            </Segment>
+        </Segment>
+    </Segment>
+</QE>

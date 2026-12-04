@@ -1,0 +1,10 @@
+HardwareDebug/
+Debug/
+Release/
+*.mot
+*.abs
+*.map
+*.lbp
+trash/
+.metadata/
+RemoteSystemsTempFiles/output/

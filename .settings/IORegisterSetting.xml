@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<Configs>
+    <History>
+        <Keyword>dtc</Keyword>
+        <Keyword>uart</Keyword>
+        <Keyword>rng</Keyword>
+        <Keyword>trng</Keyword>
+        <Keyword>trnh</Keyword>
+    </History>
+</Configs>
