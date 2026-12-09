@@ -260,7 +260,7 @@ int8_t start_UART_transfer(uint16_t chunks_to_send){
 	/* Send the first byte with CPU */
 	status = R_Config_UART0_Send(uart_cpu_start_byte, bytes_sent_by_cpu);
 	if(MD_OK != status){
-		goto error;
+		return status;
 	}
 
 
@@ -270,9 +270,6 @@ int8_t start_UART_transfer(uint16_t chunks_to_send){
 		ring_tail = 0;
 	}
 	return 1;
-
-error:
-	return status;
 }
 
 /** @brief Set up the DTC */
