@@ -30,6 +30,9 @@ Global variables and functions
 ***********************************************************************************************************************/
 volatile uint8_t * gp_uart0_tx_address;    /* uart0 transmit buffer address */
 volatile uint16_t g_uart0_tx_count;        /* uart0 transmit data number */
+volatile uint8_t * gp_uart0_rx_address;    /* uart0 receive buffer address */
+volatile uint16_t g_uart0_rx_count;        /* uart0 receive data number */
+uint16_t g_uart0_rx_length;                /* uart0 receive data length */
 /* Start user code for global. Do not edit comment generated here */
 /* End user code. Do not edit comment generated here */
 
@@ -47,16 +50,31 @@ void R_Config_UART0_Create(void)
     temp |= _00_SAU_CK00_FCLK_0;
     SPS0L = temp;
     ST0L_bit.no0 = 1U;    /* disable UART0 transmit */
+    ST0L_bit.no1 = 1U;    /* disable UART0 receive */
     STMK0 = 1U;    /* disable INTST0 interrupt */
     STIF0 = 0U;    /* clear INTST0 interrupt flag */
+    SRMK0 = 1U;    /* disable INTSR0 interrupt */
+    SRIF0 = 0U;    /* clear INTSR0 interrupt flag */
+    SREMK0 = 1U;    /* disable INTSRE0 interrupt */
+    SREIF0 = 0U;    /* clear INTSRE0 interrupt flag */
     /* Set INTST0 low priority */
     STPR10 = 1U;
     STPR00 = 1U;
+    /* Set INTSR0 low priority */
+    SRPR10 = 1U;
+    SRPR00 = 1U;
     SMR00 = _0020_SAU_SMRMN_INITIALVALUE | _0000_SAU_CLOCK_SELECT_CK00 | _0000_SAU_TRIGGER_SOFTWARE | 
             _0002_SAU_MODE_UART | _0000_SAU_TRANSFER_END;
     SCR00 = _0004_SAU_SCRMN_INITIALVALUE | _8000_SAU_TRANSMISSION | _0000_SAU_INTSRE_MASK | _0000_SAU_PARITY_NONE | 
             _0080_SAU_LSB | _0010_SAU_STOP_1 | _0003_SAU_LENGTH_8;
     SDR00 = _6400_SAU0_CH0_TRANSMIT_DIVISOR;
+    NFEN0_bit.no0 = 1U;    /* RXD0 noise filter on */
+    SIR01L = _04_SAU_SIRMN_FECTMN | _02_SAU_SIRMN_PECTMN | _01_SAU_SIRMN_OVCTMN;    /* clear error flag */
+    SMR01 = _0020_SAU_SMRMN_INITIALVALUE | _0000_SAU_CLOCK_SELECT_CK00 | _0100_SAU_TRIGGER_RXD | _0000_SAU_EDGE_FALL | 
+            _0002_SAU_MODE_UART | _0000_SAU_TRANSFER_END;
+    SCR01 = _0004_SAU_SCRMN_INITIALVALUE | _4000_SAU_RECEPTION | _0000_SAU_INTSRE_MASK | _0000_SAU_PARITY_NONE | 
+            _0080_SAU_LSB | _0010_SAU_STOP_1 | _0003_SAU_LENGTH_8;
+    SDR01 = _6400_SAU0_CH1_RECEIVE_DIVISOR;
     SO0 |= _0001_SAU_CH0_DATA_OUTPUT_1;
     SOL0L |= _00_SAU_CHANNEL0_NORMAL;    /* output level normal */
     SOE0L_bit.no0 = 1U;    /* enable UART0 output */
@@ -65,6 +83,9 @@ void R_Config_UART0_Create(void)
     PFOE1 |= 0x01U;
     P1 |= 0x04U;
     PM1 &= 0xFBU;
+    /* Set RxD0 pin */
+    PMCT1 &= 0xFDU;
+    PM1 |= 0x02U;
 
     R_Config_UART0_Create_UserInit();
 }
@@ -80,8 +101,11 @@ void R_Config_UART0_Start(void)
     SO0 |= _0001_SAU_CH0_DATA_OUTPUT_1;    /* output level normal */
     SOE0L_bit.no0 = 1U;    /* enable UART0 output */
     SS0L_bit.no0 = 1U; /* enable UART0 transmit */
+    SS0L_bit.no1 = 1U; /* enable UART0 receive */
     STIF0 = 0U;    /* clear INTST0 interrupt flag */
+    SRIF0 = 0U;    /* clear INTSR0 interrupt flag */
     STMK0 = 0U;    /* enable INTST0 interrupt */
+    SRMK0 = 0U;    /* enable INTSR0 interrupt */
 }
 
 /***********************************************************************************************************************
@@ -93,9 +117,12 @@ void R_Config_UART0_Start(void)
 void R_Config_UART0_Stop(void)
 {
     STMK0 = 1U;    /* disable INTST0 interrupt */
+    SRMK0 = 1U;    /* disable INTSR0 interrupt */
     ST0L_bit.no0 = 1U; /* disable UART0 transmit */
+    ST0L_bit.no1 = 1U; /* disable UART0 receive */
     SOE0L_bit.no0 = 0U;    /* disable UART0 output */
     STIF0 = 0U;    /* clear INTST0 interrupt flag */
+    SRIF0 = 0U;    /* clear INTSR0 interrupt flag */
 }
 
 /***********************************************************************************************************************
@@ -125,6 +152,34 @@ MD_STATUS R_Config_UART0_Send(uint8_t * const tx_buf, uint16_t tx_num)
         gp_uart0_tx_address++;
         g_uart0_tx_count--;
         STMK0 = 0U;    /* enable INTST0 interrupt */
+    }
+
+    return (status);
+}
+
+/***********************************************************************************************************************
+* Function Name: R_Config_UART0_Receive
+* Description  : This function receives UART0 data.
+* Arguments    : rx_buf -
+*                    receive buffer pointer
+*                rx_num -
+*                    buffer size
+* Return Value : status -
+*                    MD_OK or MD_ARGERROR
+***********************************************************************************************************************/
+MD_STATUS R_Config_UART0_Receive(uint8_t * const rx_buf, uint16_t rx_num)
+{
+    MD_STATUS status = MD_OK;
+
+    if (rx_num < 1U)
+    {
+        status = MD_ARGERROR;
+    }
+    else
+    {
+        g_uart0_rx_count = 0U;
+        g_uart0_rx_length = rx_num;
+        gp_uart0_rx_address = rx_buf;
     }
 
     return (status);

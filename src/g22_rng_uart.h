@@ -9,6 +9,7 @@
 #define G22_RNG_UART_H_
 
 void uart_transfer_done(void);
+void uart_byte_rx(void);
 
 
 #endif /* G22_RNG_UART_H_ */
