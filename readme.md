@@ -3,10 +3,12 @@ This project is made for the RL78/G22, it creates a specified ammount of RNG val
 
 # Hardware
 Required:
-- RL78/G22 FPB
-- E2 Lite with 
+- RL78/G22 FPB (with pin headers)
+- E2 Lite with 14 pin cable
 - Data Micro USB cable
 
+
+## How to run the application.
 1. This application uses the COM port for outputing the UART and uses the E2 Lite connector for debugging. To enable use of an E2 Lite Connector, the following steps must be taken:
     1. Solder a 14 pin male to male connector onto J10.
     1. Solder 3 pin male connectors to J12, J13, and J14.
@@ -15,11 +17,50 @@ Required:
     1. Connect the E2 Lite connector to J10
 
     (Instructions in more detail: Chapter 5.19, Page 25, RL78/G22 Fast Prototyping Board User’s Manual Rev.1.00 November 2022)
+<img width="578" height="788" alt="image" src="https://github.com/user-attachments/assets/e0f3d80f-2189-4418-ac72-c9fd52c7ac38" />
 
-1. Connect the E2 Lite and the FPB to the development PC via usb cable.
 
-
-## How to run the application.
-
-1. Start, specify the data saving location, and run the binary plotter (https://github.com/lwray-renesas/CSVBinaryPlotter)
+1. Connect the E2 Lite and a micro usb to the com port
+1. Download the CSV Binary Plotter https://github.com/lwray-renesas/CSVBinaryPlotter
+1. Download this repository
+2. Import this repo into e2 studio and build it (optional)
+3. If the project was imported with e2 studio, the project can be flashed through the debug tool.
+4. If the project was not imported with e2 studio, the .mot file in /bin/ can be flashed with the Renesas flash programmer tool.
+    1. File > New Project
+    2. Microcontroller: RL78/G2x, L2x
+    3. Project Name/Folder: (any)
+    4. Tool E2 Emulator Lite
+    5. Tool details
+        1. power supply: None (Conenct micro usb cable to the board for power)
+        1. Reset settings, Reset signal at disconnection: Reset Pin as Hi-Z
+    8. Connect
+    9. Add/Remove Files
+    10. Add File(s)...
+    11. Select bin/RL78-TRNG-generator.mot
+    12. Start
+6. Launch the CSV binary plotter
+7. Select the COM port for the G22 and change the baud rate to 312500
+1. Specify the data saving location
+1. Connect and then Run the CSV Binary Plotter
 1. Run the application
+1. Data should be visible on the plotter, as seen below.
+
+<img width="1355" height="805" alt="image" src="https://github.com/user-attachments/assets/40a71a30-c74e-4ea5-a493-84e03d817c59" />
+
+
+ 
+
+In the folder you specified to store the results, the data will be visible
+<img width="688" height="371" alt="image" src="https://github.com/user-attachments/assets/b01190fe-093e-4d82-8588-b61428cf00e3" />
+
+The UniqueID is stored in HEX to avoid breaking the CSV format
+The data is store in the following format:
+```
+BoardName_UniqueIDStoredInHEX
+DataTypeOfRNGs
+EndianType
+Data1
+Data2
+Data3
+Data...
+```
