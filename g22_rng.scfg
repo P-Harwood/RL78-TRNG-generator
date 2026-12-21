@@ -210,7 +210,7 @@
     <tool id="Pins" version="1.0.1.0">
         <pinItem allocation="20" comments="" direction="None" id="TxD0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="39" comments="" direction="None" id="TOOL0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="21" comments="" direction="None" id="RxD0" isUsedBySoftware="false" locked="false" operationMode="" status="4"/>
+        <pinItem allocation="21" comments="" direction="None" id="RxD0" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="42" comments="" direction="None" id="XT1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="41" comments="" direction="None" id="XT2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
     </tool>
@@ -1375,9 +1375,90 @@
                         <item id="disable" input="" vlaue="0"/>
                     </option>
                 </allocatable>
+                <allocatable id="receive">
+                    <isocket id="CountingClock" selection="Clock.tool_clock_fCLK" value="3.2E7"/>
+                    <option enabled="true" id="Operation" selection="CK0">
+                        <item id="CK0" input="0" vlaue="0"/>
+                        <item id="CK1" input="1" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="Prescaler" selection="FCLK0">
+                        <item id="FCLK0" input="1" vlaue="0"/>
+                        <item id="FCLK1" input="2" vlaue="0"/>
+                        <item id="FCLK2" input="4" vlaue="0"/>
+                        <item id="FCLK3" input="8" vlaue="0"/>
+                        <item id="FCLK4" input="16" vlaue="0"/>
+                        <item id="FCLK5" input="32" vlaue="0"/>
+                        <item id="FCLK6" input="64" vlaue="0"/>
+                        <item id="FCLK7" input="128" vlaue="0"/>
+                        <item id="FCLK8" input="256" vlaue="0"/>
+                        <item id="FCLK9" input="512" vlaue="0"/>
+                        <item id="FCLK10" input="1024" vlaue="0"/>
+                        <item id="FCLK11" input="2048" vlaue="0"/>
+                        <item id="FCLK12" input="4096" vlaue="0"/>
+                        <item id="FCLK13" input="8192" vlaue="0"/>
+                        <item id="FCLK14" input="16384" vlaue="0"/>
+                        <item id="FCLK15" input="32768" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="dataLength" selection="8bits">
+                        <item id="7bits" input="" vlaue="0"/>
+                        <item id="8bits" input="" vlaue="0"/>
+                        <item id="9bits" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="directionSetting" selection="lsb">
+                        <item id="lsb" input="" vlaue="0"/>
+                        <item id="msb" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="paritySetting" selection="none">
+                        <item id="none" input="" vlaue="0"/>
+                        <item id="zero" input="" vlaue="0"/>
+                        <item id="odd" input="" vlaue="0"/>
+                        <item id="even" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="stopBitSetting" selection="1bit">
+                        <item id="1bit" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="dataLevelSetting" selection="normal">
+                        <item id="normal" input="" vlaue="0"/>
+                        <item id="reverse" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="baudrateSetting" selection="input">
+                        <item id="input" input="312500" vlaue="50"/>
+                        <item id="9600" input="9600" vlaue="0"/>
+                        <item id="19200" input="19200" vlaue="0"/>
+                        <item id="31250" input="31250" vlaue="0"/>
+                        <item id="38400" input="38400" vlaue="0"/>
+                        <item id="76800" input="76800" vlaue="0"/>
+                        <item id="153600" input="153600" vlaue="0"/>
+                        <item id="312500" input="312500" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="rxPriority" selection="Level3">
+                        <item id="Level0" input="" vlaue="0"/>
+                        <item id="Level1" input="" vlaue="0"/>
+                        <item id="Level2" input="" vlaue="0"/>
+                        <item id="Level3" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="rxErrorFunction" selection="disable">
+                        <item id="enable" input="" vlaue="0"/>
+                        <item id="disable" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="false" id="rxErrorPriority" selection="Level3">
+                        <item id="Level0" input="" vlaue="0"/>
+                        <item id="Level1" input="" vlaue="0"/>
+                        <item id="Level2" input="" vlaue="0"/>
+                        <item id="Level3" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="rxCallback" selection="enable">
+                        <item id="enable" input="" vlaue="0"/>
+                        <item id="disable" input="" vlaue="0"/>
+                    </option>
+                    <option enabled="true" id="rxErrorCallback" selection="disable">
+                        <item id="enable" input="" vlaue="0"/>
+                        <item id="disable" input="" vlaue="0"/>
+                    </option>
+                </allocatable>
                 <osocket id="SendSetting" value="SingleTransfer"/>
                 <osocket id="BothSetting" value="SingleTransfer"/>
-                <option enabled="true" id="Mode" selection="transmit">
+                <option enabled="true" id="Mode" selection="both">
                     <item id="transmit" input="" vlaue="0"/>
                     <item id="receive" input="" vlaue="0"/>
                     <item id="both" input="" vlaue="0"/>
@@ -1386,7 +1467,7 @@
             <component description="The universal asynchronous receiver/transmitter(UART) interface supports serial communication." detailDescription="" display="UART Communication" id="com.renesas.smc.tools.swcomponent.codegenerator.rl78.uart" version="1.12.0"/>
             <allocator channelLevel0="0" channelLevel1="" channelLevel2="" channelLevel3="" channelLevel4="" channelLevel5="" description="UART Communication" display="UART0" id="com.renesas.smc.tools.swcomponent.codegenerator.rl78.uart.uart0" type="UART">
                 <context>
-                    <option enabled="true" id="Mode" selection="transmit">
+                    <option enabled="true" id="Mode" selection="both">
                         <item enabled="true" id="transmit"/>
                         <item enabled="true" id="receive"/>
                         <item enabled="true" id="both"/>

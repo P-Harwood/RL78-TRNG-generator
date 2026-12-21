@@ -417,7 +417,22 @@
             <Setting id="BSP_CFG_INT_FUNCTION_GUARD" value="0"/>
         </Segment>
         <Segment component="com.renesas.smc.tools.swcomponent.codegenerator.rl78.uart" id="Config_UART0" source="com.renesas.smc.tools.swcomponent.codegenerator.source">
-            <Setting id="Mode" value="transmit"/>
+            <Setting id="Mode" value="both"/>
+            <Segment id="receive">
+                <Setting id="rxPriority" value="Level3"/>
+                <Setting id="paritySetting" value="none"/>
+                <Setting id="rxErrorPriority" value="Level3"/>
+                <Setting id="dataLength" value="8bits"/>
+                <Setting id="baudrateSetting" value="312500"/>
+                <Setting id="Operation" value="CK0"/>
+                <Setting id="rxErrorCallback" value="disable"/>
+                <Setting id="rxErrorFunction" value="disable"/>
+                <Setting id="stopBitSetting" value="1bit"/>
+                <Setting id="rxCallback" value="enable"/>
+                <Setting id="directionSetting" value="lsb"/>
+                <Setting id="Prescaler" value="FCLK0"/>
+                <Setting id="dataLevelSetting" value="normal"/>
+            </Segment>
             <Segment id="transmit">
                 <Setting id="transferSetting" value="singleMode"/>
                 <Setting id="paritySetting" value="none"/>

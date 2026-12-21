@@ -27,6 +27,7 @@ Macro definitions (Register bit)
 Macro definitions
 ***********************************************************************************************************************/
 #define _6400_SAU0_CH0_TRANSMIT_DIVISOR    (0x6400U)
+#define _6400_SAU0_CH1_RECEIVE_DIVISOR     (0x6400U)
 
 /***********************************************************************************************************************
 Typedef definitions
@@ -39,6 +40,7 @@ void R_Config_UART0_Create (void);
 void R_Config_UART0_Start (void);
 void R_Config_UART0_Stop (void);
 MD_STATUS R_Config_UART0_Send (uint8_t * const tx_buf, uint16_t tx_num);
+MD_STATUS R_Config_UART0_Receive (uint8_t * const rx_buf, uint16_t rx_num);
 void R_Config_UART0_Loopback_Enable (void);
 void R_Config_UART0_Loopback_Disable (void);
 void R_Config_UART0_Create_UserInit (void);

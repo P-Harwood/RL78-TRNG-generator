@@ -15,7 +15,7 @@ int main (void);
 int8_t init_rng(void);
 int8_t setup_DTC(void);
 int8_t setup_UART(void);
-int8_t start_UART_transfer(uint16_t chunks_to_send);
+int8_t start_UART_transfer(uint16_t bytes_to_send);
 
 extern st_dtc_data_t __near dtc_controldata_0;
 
@@ -24,28 +24,32 @@ extern st_dtc_data_t __near dtc_controldata_0;
 
 #define iterations 			40000000	/* How many iterations to run */
 #define RNG_REG_CNT 		4			/* How many RNG result reads needed */
-#define RING_BUF_LEN 		2048		/* this is 512 bytes, not 512 results. so it is 64 results */
+#define RING_BUF_LEN 		2048		/* this is 2048 bytes, not 2048 results. so it is 256 results */
 #define TRANS_PER_RESULTS 	16 			/* Transfer in groups of 16 results */
 
 #define DTC_MAX_BYTES 256 			/* Max length the DTC can handle */
 #define BYTES_PER_CHUNK 	(TRANS_PER_RESULTS * RNG_REG_CNT)	/* How many bytes wanted to transfer in a chunk */
-#define MAX_CHUNKS_PER_TX 	DTC_MAX_BYTES/BYTES_PER_CHUNK 		/* How many chunks can be sent based on DTC max len */
+#define MAX_CHUNKS_PER_TX 	(DTC_MAX_BYTES/BYTES_PER_CHUNK) 		/* How many chunks can be sent based on DTC max len */
 
 #define CSVBIN_ESC 0x5C 		/* Hex of '\'*/
 #define CSVBIN_MASK 0x20 		/* Mask to XOR data by if it breaks csv formatting */
 #define CSVBIN_MAX_ROW_LEN 9 	/* Max length of a row, which would be 4 padded chars and a line break */
 
-#define PRODUCT_NAME_ADDR 0xEFFD5UL 	/* Location of where the product name is stored 0xEFFD5 to 0xEFFDD */
-#define PRODUCT_NAME_LEN 9 				/* Length of the product name according to UM */
-#define PRODUCT_NAME_PADDING_LEN 3 		/* Chars such as # N \N used in product name */
+#define PRODUCT_NAME_ADDR 0xEFFD5UL 	/* Where the product name is stored 0xEFFD5 to 0xEFFDD */
+#define PRODUCT_NAME_LEN 9 				/* Length of the product name */
+#define PRODUCT_UNQ_ID_ADDR 0xEFFC0UL 	/* Where the unique ID is stored 0xEFFC0 to 0xEFFCF */
+#define PRODUCT_UNQ_ID_LEN 16 			/* Length of the unique ID */
+#define PRODUCT_UNQ_ID_HEX_LEN (PRODUCT_UNQ_ID_LEN * 2) /* Unique ID is sent as ASCII hex, 2 chars per byte */
+#define PRODUCT_NAME_ID_PADDING_LEN 4 	/* '#', 'N', '_', and '\n' */
 
 #define CSVBIN_TYPE_LINES "#Tu32\n#Elittle\n" /* Iniital lines before the meta data is insterted */
-#define CSVBIN_METADATA_LEN (PRODUCT_NAME_PADDING_LEN + PRODUCT_NAME_LEN + sizeof(CSVBIN_TYPE_LINES))
+#define CSVBIN_METADATA_LEN (PRODUCT_NAME_ID_PADDING_LEN + PRODUCT_NAME_LEN + PRODUCT_UNQ_ID_HEX_LEN + sizeof(CSVBIN_TYPE_LINES))
 #define RING_MIN_FREE (DTC_MAX_BYTES + CSVBIN_METADATA_LEN + CSVBIN_MAX_ROW_LEN)
 
 #define RNG_CHAN_INDX (RNG_REG_CNT-1)
 #define MAX_ENTRIES (RING_BUF_LEN/4)
-#define TRANSMISSION_MARK
+
+#define RESTART_CMD 'M' /* plotter command to restart */
 
 
 #define BIT(var,bit) (var << bit) /* Make a bit mask with a given number and ammount to shift by */
@@ -77,21 +81,29 @@ typedef enum {NOT_READY = 0, READY = 1} READY_T;
 
 
 static volatile int uart_status = READY;
-static volatile uint8_t metadata_requested = 1;
+static volatile uint8_t restart_requested = 0;
+static uint8_t rx_byte;
 
 
 static uint8_t ring_buffer[RING_BUF_LEN];
 int16_t ring_head;
 int16_t ring_tail;
 
+static uint32_t iteration_index; /* 32 bit variable, with 16bit size word do not reference in interrupts*/
+
 
 void uart_transfer_done(void){
 	uart_status = READY;
 }
 
-void uart_metadata_requested(void){
-	metadata_requested = 1;
+/** @brief Called from the UART RX interrupt. starts a reset */
+void uart_byte_rx(void){
+	if(RESTART_CMD == rx_byte){
+		restart_requested = 1;
+	}
+	R_Config_UART0_Receive(&rx_byte, 1); /* Re-arm for the next byte */
 }
+
 /** @brief Get the gap between ring tail and ring head */
 static uint16_t ring_free_bytes(void){
 	int16_t used_bytes = ring_head - ring_tail;
@@ -129,16 +141,29 @@ static void ring_store_escaped(uint8_t value){
 	ring_store(value); /* store the xor'd value */
 }
 
-/** @brief Store the meta data (Board unique ID) in the header going out. */
+/** @brief Store the meta data in the header going out.
+ *  Hex is used to prevent breaking csv. */
 static void ring_store_metadata(void){
+	static const char hex_digits[] = "0123456789ABCDEF";
+	const uint8_t __far *unique_id = (const uint8_t __far *)PRODUCT_UNQ_ID_ADDR;
 	const uint8_t __far *product_name = (const uint8_t __far *)PRODUCT_NAME_ADDR;
 	const char *type_lines = CSVBIN_TYPE_LINES;
 	uint8_t name_index;
+	uint8_t id_index;
+	uint8_t id_byte;
 
 	ring_store('#');
 	ring_store('N');
 	for(name_index = 0; name_index < PRODUCT_NAME_LEN; name_index++){
 		ring_store(*product_name++);
+	}
+
+	/* Separator _ between the name and ID*/
+	ring_store('_');
+	for(id_index = 0; id_index < PRODUCT_UNQ_ID_LEN; id_index++){
+		id_byte = *unique_id++;
+		ring_store((uint8_t)hex_digits[id_byte >> 4]);
+		ring_store((uint8_t)hex_digits[id_byte & 0x0F]);
 	}
 	ring_store('\n');
 
@@ -151,12 +176,36 @@ static uint8_t uart_tx_idle(void){
 	return (0 == (DTCEN1 & _08_DTC_UART0T_ACTIVATION_ENABLE)) && (0 == (SSR00 & UART_TX_BUSY_FLAGS));
 }
 
-int8_t init_rng(void){
+/** @brief Reset the run state and put the metadata header at the start of the ring buffer */
+static void reset_values(void){
+	iteration_index = 0;
+	ring_head = 0;
+	ring_tail = 0;
+	ring_store_metadata();
+}
 
-	uint32_t index; /* 32 bit variable, with 16bit size word do not reference in interrupts*/
+/** @brief Abort any transfer in progress, bring the UART back up and start the run from the beginning */
+static void restart_run(void){
+	unsigned char interrupts = __get_psw(); /* Save current enabled interrupts */
+	__DI(); /* Disable Interrupts */
+
+	restart_requested = 0;
+	R_Config_UART0_Stop();
+	DTCEN1 &= (uint8_t)~_08_DTC_UART0T_ACTIVATION_ENABLE; /* Cancel a half finished DTC transfer */
+	R_Config_UART0_Create();
+	setup_UART();
+	uart_status = READY;
+
+	__set_psw(interrupts); /* Restore interrupts */
+
+	reset_values();
+}
+
+int8_t init_rng(void){
 
 	uint8_t rng_register_index; /* Used in a for loop to iterate through 0 to max number of rng output registers */
 	int16_t data_chunks_to_tx; /* Variable used for calculating the the difference between the tail and head (or end of buffer), which will be data length to tx) */
+	int16_t bytes_to_tx;
 	uint16_t comparison_top; /* The value which will hold the calculated difference of bytes betweent tail and the head or end of buffer */
 	READY_T transmit_flag = NOT_READY; /* local transmit variable for seeing if data can be transmitted or not */
 
@@ -165,17 +214,18 @@ int8_t init_rng(void){
 
 
 
-	index = 0;
-	while(index < iterations){
+	reset_values();
+	while(iteration_index < iterations){
+
+		if(restart_requested){
+			restart_run();
+		}
+
 		data_chunks_to_tx = 0; /* Reset the delta variable to 0 before each loop */
+		bytes_to_tx =0;
 
 
 		if(ring_free_bytes() >= RING_MIN_FREE){
-
-			if(metadata_requested){
-				metadata_requested = 0;
-				ring_store_metadata();
-			}
 
 			SET_TRNG_EN(STATUS_START); /* set the RNG Enable register to START */
 			SET_TRNG_ST(STATUS_START); /* set the RNG START register to START */
@@ -190,12 +240,13 @@ int8_t init_rng(void){
 				ring_store_escaped(TRNGSDR);
 			}
 			ring_store('\n');
-			index++;
+			iteration_index++;
 		}
 
 		/** See if there is a complete chunk to transfer */
 		comparison_top = ring_tail > ring_head ? RING_BUF_LEN : ring_head; /* If ring head is below ring tail then compare against the top of the ring buffer */
-		data_chunks_to_tx = (comparison_top - ring_tail)/BYTES_PER_CHUNK; /* Above 0 means there is an entire chunk waiting */
+		bytes_to_tx = comparison_top - ring_tail;
+		data_chunks_to_tx = bytes_to_tx/BYTES_PER_CHUNK; /* Above 0 means there is an entire chunk waiting */
 
 
 		if(data_chunks_to_tx > MAX_CHUNKS_PER_TX){ /* Ensure the data fits in DTC max */
@@ -216,12 +267,32 @@ int8_t init_rng(void){
 		/* If local transmit flag is true then process it and clear it */
 		if(READY == transmit_flag){
 			transmit_flag = NOT_READY;
-			start_UART_transfer(data_chunks_to_tx);
+			start_UART_transfer(data_chunks_to_tx * BYTES_PER_CHUNK);
 		}
 
 
 
 	};
+
+
+	/* Send what is left in the ring buffer */
+	while(ring_tail != ring_head){
+
+		/* Wait for application to be ready to transmit */
+		while(READY != uart_status || !uart_tx_idle()){
+			if(restart_requested){
+				return 1; /*  main starts a new run */
+			}
+		}
+
+		bytes_to_tx = (ring_tail > ring_head ? RING_BUF_LEN : ring_head) - ring_tail;
+		if(bytes_to_tx > DTC_MAX_BYTES){
+			bytes_to_tx = DTC_MAX_BYTES;
+		}
+
+		uart_status = NOT_READY;
+		start_UART_transfer(bytes_to_tx);
+	}
 	return 1;
 }
 
@@ -230,12 +301,13 @@ int8_t init_rng(void){
 /** @brief start uart */
 int8_t setup_UART(void){
 	R_Config_UART0_Start();
+	R_Config_UART0_Receive(&rx_byte, 1);
 	return 1;
 }
 
 
-/** @brief Start the UART transfer with chunk(s) of information to send, first byte is sent with cpu then rest is DTC */
-int8_t start_UART_transfer(uint16_t chunks_to_send){
+/** @brief Start the UART transfer with the number of bytes, first byte is sent with cpu then rest is DTC */
+int8_t start_UART_transfer(uint16_t bytes_to_send){
 
 	MD_STATUS status;
 	uint8_t *const uart_cpu_start_byte = &ring_buffer[ring_tail];
@@ -243,28 +315,28 @@ int8_t start_UART_transfer(uint16_t chunks_to_send){
 
 
 	uint8_t bytes_sent_by_cpu = 1; /* 1 Byte is send by the uart send api, which starts the DTC process when it completes */
-	uint16_t total_bytes_to_send = chunks_to_send * BYTES_PER_CHUNK; /* Times the chunks to send by how many bytes in a chunk */
-	uint16_t dtc_bytes_to_send = total_bytes_to_send - bytes_sent_by_cpu; /* turn chunks into bytes then remove the initial byte sent via api */
+	uint16_t dtc_bytes_to_send = bytes_to_send - bytes_sent_by_cpu; /* remove the initial byte sent via api */
 
 	uint8_t* dtc_start_byte = &ring_buffer[ring_tail+bytes_sent_by_cpu];
 
-	/* Check if the total bytes to send is divisible by RNG_REG_CNT */
-	assert(((chunks_to_send * BYTES_PER_CHUNK) % RNG_REG_CNT == 0U) && "Total bytes is not 32 bit divisible");
+	if(dtc_bytes_to_send > 0){
+		uart_tx_dtc->dtcct = dtc_bytes_to_send; /* Set max transfers */
+		uart_tx_dtc->dtsar = (uint16_t)dtc_start_byte; /* Set start address */
+		uart_tx_dtc->dtdar = UART_TX_REG; /* UART transmission buffer */
 
-	uart_tx_dtc->dtcct = dtc_bytes_to_send; /* Set max transfers */
-	uart_tx_dtc->dtsar = (uint16_t)dtc_start_byte; /* Set start address */
-	uart_tx_dtc->dtdar = UART_TX_REG; /* UART transmission buffer */
-
-	DTCEN1 |= _08_DTC_UART0T_ACTIVATION_ENABLE; /* Activate the DTC */
+		DTCEN1 |= _08_DTC_UART0T_ACTIVATION_ENABLE; /* Activate the DTC */
+	}
 
 	/* Send the first byte with CPU */
 	status = R_Config_UART0_Send(uart_cpu_start_byte, bytes_sent_by_cpu);
 	if(MD_OK != status){
-		return status;
+		DTCEN1 &= (uint8_t)~_08_DTC_UART0T_ACTIVATION_ENABLE; /* Undo the DTC activation */
+		uart_status = READY;
+		return -1;
 	}
 
 
-	ring_tail += total_bytes_to_send; /* Add the ammount of bytes sent by dtc and cpu */
+	ring_tail += bytes_to_send; /* Add the ammount of bytes sent by dtc and cpu */
 
 	if(ring_tail == RING_BUF_LEN){ /* Reset the tail to 0 if buffer length reached */
 		ring_tail = 0;
@@ -287,6 +359,13 @@ int main(void)
 	setup_DTC();
 	setup_UART();
     EI();
-    init_rng();
+
+    while(1){
+    	init_rng();
+
+    	while(!restart_requested){
+
+    	}
+    }
     return 0;
 }
